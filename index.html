@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تمارين البرمجة التفاعلية - مركز الهمص</title>
+    <style>
+        body { font-family: Tahoma, Arial; padding: 20px; background: #f4f4f9; color: #333; }
+        .container { background: white; padding: 20px; margin-bottom: 25px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-width: 700px; margin-left: auto; margin-right: auto; }
+        h2 { color: #0056b3; border-bottom: 2px solid #0056b3; padding-bottom: 5px; }
+        input { width: 95%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #0056b3; }
+        .result-box { margin-top: 20px; padding: 15px; background: #e9ecef; border-radius: 4px; line-height: 2; font-size: 15px; }
+        
+        /* تنسيقات التمارين المشتركة */
+        .success { color: green; font-weight: bold; }
+        .fail { color: red; font-weight: bold; }
+        .old-price { color: red; text-decoration: line-through; margin-left: 15px; font-size: 18px; }
+        .new-price { color: green; font-weight: bold; font-size: 18px; margin-right: 15px; }
+        pre { background: #333; color: #fff; padding: 10px; border-radius: 4px; text-align: left; direction: ltr; overflow-x: auto; font-size: 14px; }
+        hr { border: 0; border-top: 1px solid #ccc; margin: 10px 0; }
+        .badge { display: inline-block; padding: 5px 10px; background: #28a745; color: white; border-radius: 15px; margin: 2px; }
+        .badge-blue { background: #17a2b8; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>التمرين الأول: نظام إدارة درجات الطلاب</h2>
+        <input type="text" id="gradesInput" value="45, 88, 50, 32, 95, 60">
+        <button onclick="processGrades()">احسب النتائج بالتفصيل</button>
+        <div id="output1" class="result-box"><em>نتائج الدرجات ستظهر هنا...</em></div>
+    </div>
+
+    <div class="container">
+        <h2>التمرين الثاني: منسق الأسعار</h2>
+        <input type="text" id="pricesInput" value="10, 25, 50, 100">
+        <button onclick="processPrices()">احسب الأسعار مع الضريبة (15%)</button>
+        <div id="output2" class="result-box"><em>نتائج الأسعار ستظهر هنا...</em></div>
+    </div>
+
+    <div class="container">
+        <h2>التمرين الثالث: البحث في قائمة المهام</h2>
+        <pre>
+const tasks = [ 
+  { id: 1, title: "تعلم JS", completed: true }, 
+  { id: 2, title: "حل التمارين", completed: false }, 
+  { id: 3, title: "قراءة كتاب", completed: false } 
+];
+        </pre>
+        <button onclick="processTasks()">تنفيذ دوال المهام</button>
+        <div id="output3" class="result-box"><em>نتائج المهام ستظهر هنا...</em></div>
+    </div>
+
+    <div class="container">
+        <h2>التمرين الرابع: تحدي "المبرمج النظيف"</h2>
+        <input type="text" id="namesInput" value=" ahmed ,  MOHAMED, sara ,  ali ">
+        <button onclick="processNames()">تنظيف وترتيب الأسماء</button>
+        <div id="output4" class="result-box"><em>نتيجة التنظيف ستظهر هنا...</em></div>
+    </div>
+
+    <div class="container">
+        <h2>التمرين الخامس: المخرجات والمصفوفات (دبلومات الهمص)</h2>
+        <p>مصفوفة الدبلومات الحالية (يمكنك التعديل عليها):</p>
+        <input type="text" id="diplomasInput" value="برمجة ويب, برمجة تطبيقات موبايل, تصميم جرافيكي, صيانة هواتف">
+        <button onclick="processDiplomas()">تنفيذ عمليات المصفوفة</button>
+        <div id="output5" class="result-box"><em>نتائج العمليات ستظهر هنا...</em></div>
+    </div>
+
+    <div class="container">
+        <h2>التمرين السادس: تحدي بيانات الطلاب (متقدم)</h2>
+        <pre>
+const students = [ 
+    { id: 1, name: "أحمد", track: "برمجة الويب", score: 85 }, 
+    { id: 2, name: "سارة", track: "التصميم الجرافيكي", score: 92 }, 
+    { id: 3, name: "علي", track: "برمجة الويب", score: 40 }, 
+    { id: 4, name: "ليلى", track: "صيانة الهواتف", score: 78 } 
+];
+        </pre>
+        <button onclick="processStudents()">تنفيذ عمليات الطلاب</button>
+        <div id="output6" class="result-box"><em>ستظهر نتائج تحليل بيانات الطلاب هنا...</em></div>
+    </div>
+    <script>
+        // 1. دالة التمرين الأول
+        function processGrades() {
+            const rawInput = document.getElementById('gradesInput').value;
+            const grades = rawInput.split(',').map(num => Number(num.trim()));
+            const passingGrades = grades.filter(grade => grade >= 60);
+            const statuses = grades.map(grade => grade >= 60 ? `<span class="success">ناجح</span>` : `<span class="fail">راسب</span>`);
+            const totalSum = grades.reduce((acc, current) => acc + current, 0);
+            const average = totalSum / grades.length;
+            document.getElementById('output1').innerHTML = `<strong>الدرجات الناجحة:</strong> [${passingGrades.join(', ')}] <br><hr><strong>حالة الطلاب:</strong> [${statuses.join(' ، ')}] <br><hr><strong>المتوسط:</strong> ${average.toFixed(2)}`;
+        }
+
+        // 2. دالة التمرين الثاني
+        function processPrices() {
+            const rawInput = document.getElementById('pricesInput').value;
+            const prices = rawInput.split(',').map(num => Number(num.trim()));
+            const newPrices = prices.map(price => price * 1.15);
+            let resultHTML = "<strong>قائمة الأسعار بعد التحديث:</strong><br><br>";
+            prices.forEach((oldPrice, index) => {
+                resultHTML += `<div><span class="old-price">${oldPrice}$</span> <span>&#8592;</span> <span class="new-price">${newPrices[index].toFixed(2)}$</span></div><hr>`;
+            });
+            document.getElementById('output2').innerHTML = resultHTML;
+        }
+
+        // 3. دالة التمرين الثالث
+        function processTasks() {
+            const tasks = [{ id: 1, title: "تعلم JS", completed: true }, { id: 2, title: "حل التمارين", completed: false }, { id: 3, title: "قراءة كتاب", completed: false }];
+            const firstIncomplete = tasks.find(t => t.completed === false);
+            const completedTitles = tasks.filter(t => t.completed === true).map(t => t.title);
+            let updatedTasksText = "";
+            try {
+                const updatedTasks = tasks.with(1, { ...tasks[1], completed: true });
+                updatedTasksText = JSON.stringify(updatedTasks, null, 2);
+            } catch (e) {
+                updatedTasksText = "متصفحك قديم ولا يدعم دالة with()";
+            }
+            document.getElementById('output3').innerHTML = `<strong>أول مهمة غير مكتملة:</strong> <br>${JSON.stringify(firstIncomplete)} <br><hr><strong>المهام المكتملة:</strong> <br>[${completedTitles.join(', ')}] <br><hr><strong>المصفوفة الجديدة:</strong> <br><pre>${updatedTasksText}</pre>`;
+        }
+
+        // 4. دالة التمرين الرابع
+        function processNames() {
+            const rawInput = document.getElementById('namesInput').value;
+            const namesArray = rawInput.split(',');
+            const cleanNames = namesArray.map(name => name.trim().charAt(0).toUpperCase() + name.trim().slice(1).toLowerCase()).sort();
+            const formattedResult = cleanNames.map(name => `<span class="badge">${name}</span>`).join(' ');
+            document.getElementById('output4').innerHTML = `<strong>بعد التنظيف والترتيب:</strong> <br>${formattedResult}`;
+        }
+
+        // 5. دالة التمرين الخامس (الجديد)
+        function processDiplomas() {
+            // جلب الدبلومات من حقل الإدخال وتحويلها إلى مصفوفة نظيفة
+            const rawInput = document.getElementById('diplomasInput').value;
+            let diplomas = rawInput.split(',').map(item => item.trim());
+
+            // 1. إضافة دبلوم "الذكاء الاصطناعي" في بداية المصفوفة
+            diplomas.unshift("الذكاء الاصطناعي");
+
+            // 2. حذف آخر دبلوم في القائمة وحفظه في متغير للطباعة
+            let removedDiploma = diplomas.pop();
+            
+            // إظهار الدبلوم المحذوف في رسالة تنبيه (Alert) كما هو مطلوب
+            alert("تم حذف الدبلوم الأخير: " + removedDiploma);
+
+            // 3. التحقق من وجود "دبلوم البرمجة" باستخدام includes
+            let hasProgrammingDiploma = diplomas.includes("دبلوم البرمجة");
+
+            // تنسيق المصفوفة النهائية لعرضها بشكل جميل
+            const formattedDiplomas = diplomas.map(d => `<span class="badge badge-blue">${d}</span>`).join(' ');
+
+            // طباعة النتائج في الحقل
+            document.getElementById('output5').innerHTML = `
+                <strong>المصفوفة بعد الإضافة والحذف:</strong> <br>
+                ${formattedDiplomas} <br><hr>
+                <strong>الدبلوم الذي تم حذفه (بواسطة pop):</strong> <span class="fail">${removedDiploma}</span> <br><hr>
+                <strong>هل "دبلوم البرمجة" موجود في القائمة؟</strong> 
+                <span style="color: ${hasProgrammingDiploma ? 'green' : 'red'}; font-weight: bold;">
+                    ${hasProgrammingDiploma ? 'نعم، موجود' : 'لا، غير موجود (الموجود هو برمجة ويب)'}
+                </span>
+            `;
+        }
+        function processStudents() {
+            const students = [ 
+                { id: 1, name: "أحمد", track: "برمجة الويب", score: 85 }, 
+                { id: 2, name: "سارة", track: "التصميم الجرافيكي", score: 92 }, 
+                { id: 3, name: "علي", track: "برمجة الويب", score: 40 }, 
+                { id: 4, name: "ليلى", track: "صيانة الهواتف", score: 78 } 
+            ];
+
+            // 1. استخدام filter: ناجحو "برمجة الويب" (score >= 50)
+            const webDevPass = students.filter(s => s.track === "برمجة الويب" && s.score >= 50);
+
+            // 2. استخدام find: الوصول للطالب صاحب id: 2
+            const student2 = students.find(s => s.id === 2);
+
+            // 3. استخدام map: إضافة "مبدع/ة" للأسماء
+            const creativeNames = students.map(s => `${s.name} مبدع/ة`);
+
+            // 4. استخدام reduce: مجموع الدرجات
+            const totalScore = students.reduce((sum, s) => sum + s.score, 0);
+
+            // 5. حساب المتوسط
+            const classAvg = totalScore / students.length;
+
+            document.getElementById('output6').innerHTML = `
+                <strong>1. ناجحو برمجة الويب:</strong> ${webDevPass.map(s => s.name).join(', ')} <br>
+                <strong>2. بيانات الطالب (id: 2):</strong> ${student2.name} - ${student2.track} <br>
+                <strong>3. الأسماء بعد التعديل:</strong> [${creativeNames.join(' | ')}] <br>
+                <strong>4. مجموع درجات الطلاب:</strong> ${totalScore} <br>
+                <strong>5. متوسط الدرجات:</strong> ${classAvg.toFixed(2)}
+            `;
+        }
+    </script>
+</body>
+</html>
